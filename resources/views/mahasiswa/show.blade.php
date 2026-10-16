@@ -31,6 +31,20 @@
         </div>
 
         <div class="card-body">
+            <dt class="col-sm-3">Nomor HP</dt>
+<dd class="col-sm-9">
+    {{ $mahasiswa->no_hp ?? '-' }}
+</dd>
+
+<dt class="col-sm-3">Angkatan</dt>
+<dd class="col-sm-9">
+    {{ $mahasiswa->angkatan ?? '-' }}
+</dd>
+
+<dt class="col-sm-3">Status</dt>
+<dd class="col-sm-9">
+    {{ ucfirst($mahasiswa->status ?? '-') }}
+</dd>
             <dl class="row mb-0">
                 <dt class="col-sm-3">NIM</dt>
                 <dd class="col-sm-9">{{ $mahasiswa->nim }}</dd>
