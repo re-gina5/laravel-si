@@ -27,6 +27,12 @@
         </div>
     @endif
 
+    <a
+    href="{{ route('mahasiswa.create') }}"
+    class="btn btn-primary mb-3"
+>
+    Tambah Mahasiswa
+</a>
     <div class="card shadow-sm">
         <div class="card-body">
             <form
