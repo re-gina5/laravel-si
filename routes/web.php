@@ -9,3 +9,7 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/posts', [PostController::class, 'index'])->name('post');
 
 Route::resource('mahasiswa', MahasiswaController::class);
+Route::resource(
+    'dosen',
+    \App\Http\Controllers\DosenController::class
+);
