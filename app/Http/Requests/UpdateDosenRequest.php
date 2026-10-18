@@ -2,28 +2,30 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
-use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
-class UpdateDosenRequest extends FormRequest
+class UpdateDosenRequest extends StoreDosenRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
-    public function authorize(): bool
-    {
-        return false;
-    }
-
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, ValidationRule|array<mixed>|string>
-     */
     public function rules(): array
     {
-        return [
-            //
+        $rules = parent::rules();
+
+        $dosen = $this->route('dosen');
+
+        $rules['nidn'] = [
+            'required',
+            'string',
+            'max:20',
+            Rule::unique('dosens', 'nidn')->ignore($dosen->id),
         ];
+
+        $rules['email'] = [
+            'required',
+            'email',
+            'max:150',
+            Rule::unique('dosens', 'email')->ignore($dosen->id),
+        ];
+
+        return $rules;
     }
 }
