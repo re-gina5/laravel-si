@@ -1,58 +1,126 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# UTS Pemrograman Web Lanjut — Laravel SI
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Identitas
+- Nama: Regina Larantura Pasae
+- NIM: F1E121146
+- Varian: A — Modul Dosen
+- Repository: https://github.com/re-gina5/laravel-si
+- Branch UTS: uts-2026-f1e121146
 
-## About Laravel
+## Deskripsi
+Pengembangan modul Dosen pada project laravel-si. Setiap dosen
+berasal dari satu Program Studi dan dapat mengampu beberapa
+Mata Kuliah melalui tabel pivot dosen_mata_kuliah.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Lingkungan Pengembangan
+- Laravel 13.29.0
+- PHP 8.4.25
+- Composer
+- MySQL
+- Laragon pada Windows
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Cara Menjalankan
+1. Ekstrak source code atau clone repository, kemudian masuk
+   ke folder project.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+2. Jika menggunakan Git, pilih branch:
+   ```bash
+   git switch uts-2026-f1e121146
+   ```
 
-## Learning Laravel
+3. Pasang dependency:
+   ```bash
+   composer install
+   ```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+4. Untuk instalasi baru, salin konfigurasi contoh:
+   ```powershell
+   Copy-Item .env.example .env
+   ```
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+5. Nyalakan MySQL dan buat database laravel_si.
+   Sesuaikan konfigurasi .env:
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=laravel_si
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+   Username, password, dan port disesuaikan dengan MySQL lokal.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+6. Jalankan:
+   ```bash
+   php artisan key:generate
+   php artisan config:clear
+   php artisan migrate
+   ```
 
-## Agentic Development
+7. Siapkan data Program Studi dan Mata Kuliah sebelum
+   menambahkan dosen. Gunakan seeder project jika tersedia
+   dan sudah diperiksa, atau isi data master melalui fitur
+   yang tersedia pada aplikasi.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+8. Jalankan server:
+   ```bash
+   php artisan serve
+   ```
 
-```bash
-composer require laravel/boost --dev
+9. Buka:
+   http://127.0.0.1:8000/dosen
 
-php artisan boost:install
-```
+## Migration Modul Dosen
+- 2026_10_16_020000_create_dosens_table.php
+- 2026_10_16_020001_create_dosen_mata_kuliah_table.php
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Relationship
+- ProgramStudi hasMany Dosen.
+- Dosen belongsTo ProgramStudi.
+- Dosen belongsToMany MataKuliah.
+- MataKuliah belongsToMany Dosen.
 
-## Contributing
+## Route Utama
+| Method | URL | Fungsi |
+|---|---|---|
+| GET | /dosen | Daftar dosen |
+| GET | /dosen/create | Form tambah |
+| POST | /dosen | Simpan dosen |
+| GET | /dosen/{dosen} | Detail dosen |
+| GET | /dosen/{dosen}/edit | Form edit |
+| PUT/PATCH | /dosen/{dosen} | Perbarui dosen |
+| DELETE | /dosen/{dosen} | Hapus dosen |
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Fitur yang Selesai
+- Menampilkan daftar dan detail dosen.
+- Menambah, mengedit, dan menghapus dosen.
+- Menampilkan Program Studi dan Mata Kuliah dosen.
+- Mengubah pilihan mata kuliah melalui tabel pivot.
+- Validasi menggunakan StoreDosenRequest dan UpdateDosenRequest.
+- Pesan validasi dan flash message.
+- Eager loading pada daftar dosen.
+- Pagination dengan konfigurasi akhir 10 data per halaman.
+- Tampilan menggunakan Bootstrap.
 
-## Code of Conduct
+## Hasil Pengujian
+- Tambah dosen: berhasil.
+- Detail dosen: berhasil.
+- Edit nama dengan NIDN dan email tetap: berhasil.
+- Mengubah pilihan mata kuliah: berhasil.
+- NIDN duplikat: ditolak dengan pesan validasi.
+- Hapus dosen: berhasil.
+- Tombol pagination: muncul saat diuji dengan 1 data per halaman.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Bagian yang Belum Selesai Diverifikasi
+- Perpindahan ke halaman kedua pagination, jika belum diuji.
+- Tampilan pada ukuran layar ponsel.
+- Instalasi seluruh migration pada database kosong.
 
-## Security Vulnerabilities
+## Catatan Migration
+Dua migration detail mahasiswa berawalan 2099 memiliki
+pemeriksaan keberadaan kolom dan method down() yang tidak
+menghapus kolom. Pembatalan perubahan kolom melalui rollback
+belum didukung oleh kedua migration tersebut.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Bukti Pengujian
+Screenshot disimpan pada folder screenshots/.
