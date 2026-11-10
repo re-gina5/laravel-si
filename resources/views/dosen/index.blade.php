@@ -7,10 +7,12 @@
                 align-items-center gap-2 mb-3">
         <h1 class="h3 mb-0">Daftar Dosen</h1>
 
-        <a href="{{ route('dosen.create') }}"
-           class="btn btn-primary">
-            Tambah Dosen
-        </a>
+        @can('create', App\Models\Dosen::class)
+            <a href="{{ route('dosen.create') }}"
+               class="btn btn-primary">
+                Tambah Dosen
+            </a>
+        @endcan
     </div>
 
     <div class="card shadow-sm">
@@ -72,28 +74,32 @@
                                             Detail
                                         </a>
 
-                                        <a
-                                            href="{{ route('dosen.edit', $dosen) }}"
-                                            class="btn btn-warning btn-sm"
-                                        >
-                                            Edit
-                                        </a>
-
-                                        <form
-                                            action="{{ route('dosen.destroy', $dosen) }}"
-                                            method="POST"
-                                            onsubmit="return confirm('Hapus data dosen ini?')"
-                                        >
-                                            @csrf
-                                            @method('DELETE')
-
-                                            <button
-                                                type="submit"
-                                                class="btn btn-danger btn-sm"
+                                        @can('update', $dosen)
+                                            <a
+                                                href="{{ route('dosen.edit', $dosen) }}"
+                                                class="btn btn-warning btn-sm"
                                             >
-                                                Hapus
-                                            </button>
-                                        </form>
+                                                Edit
+                                            </a>
+                                        @endcan
+
+                                        @can('delete', $dosen)
+                                            <form
+                                                action="{{ route('dosen.destroy', $dosen) }}"
+                                                method="POST"
+                                                onsubmit="return confirm('Hapus data dosen ini?')"
+                                            >
+                                                @csrf
+                                                @method('DELETE')
+
+                                                <button
+                                                    type="submit"
+                                                    class="btn btn-danger btn-sm"
+                                                >
+                                                    Hapus
+                                                </button>
+                                            </form>
+                                        @endcan
                                     </div>
                                 </td>
                             </tr>

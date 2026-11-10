@@ -8,11 +8,14 @@ use App\Models\Mahasiswa;
 use App\Models\ProgramStudi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Gate;
 
 class MahasiswaController extends Controller
 {
     public function index(Request $request)
     {
+        Gate::authorize('viewAny', Mahasiswa::class);
+
         $search = trim((string) $request->input('search', ''));
 
         $mahasiswas = Mahasiswa::query()
@@ -34,6 +37,8 @@ class MahasiswaController extends Controller
 
     public function create()
     {
+        Gate::authorize('create', Mahasiswa::class);
+
         $mahasiswa = new Mahasiswa();
 
         $programStudis = ProgramStudi::orderBy('nama')->get();
@@ -46,6 +51,8 @@ class MahasiswaController extends Controller
 
     public function store(StoreMahasiswaRequest $request)
     {
+        Gate::authorize('create', Mahasiswa::class);
+
         $mahasiswa = Mahasiswa::create($request->validated());
 
         Log::info('Mahasiswa ditambahkan', [
@@ -59,6 +66,8 @@ class MahasiswaController extends Controller
 
     public function show(Mahasiswa $mahasiswa)
     {
+        Gate::authorize('view', $mahasiswa);
+
         $mahasiswa->load([
             'programStudi',
             'mataKuliahs',
@@ -69,6 +78,8 @@ class MahasiswaController extends Controller
 
     public function edit(Mahasiswa $mahasiswa)
     {
+        Gate::authorize('update', $mahasiswa);
+
         $programStudis = ProgramStudi::orderBy('nama')->get();
 
         return view(
@@ -81,6 +92,8 @@ class MahasiswaController extends Controller
         UpdateMahasiswaRequest $request,
         Mahasiswa $mahasiswa
     ) {
+        Gate::authorize('update', $mahasiswa);
+
         $mahasiswa->update($request->validated());
 
         Log::info('Mahasiswa diperbarui', [
@@ -94,6 +107,8 @@ class MahasiswaController extends Controller
 
     public function destroy(Mahasiswa $mahasiswa)
     {
+        Gate::authorize('delete', $mahasiswa);
+
         $mahasiswaId = $mahasiswa->id;
 
         $mahasiswa->delete();

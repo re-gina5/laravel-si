@@ -6,30 +6,19 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-        Schema::create('cache', function (Blueprint $table) {
-            $table->string('key')->primary();
-            $table->mediumText('value');
-            $table->bigInteger('expiration')->index();
-        });
-
-        Schema::create('cache_locks', function (Blueprint $table) {
-            $table->string('key')->primary();
-            $table->string('owner');
-            $table->bigInteger('expiration')->index();
+        Schema::table('mahasiswas', function (Blueprint $table) {
+            $table->string('no_hp', 20)->nullable();
+            $table->unsignedSmallInteger('angkatan')->nullable();
+            $table->enum('status', ['aktif', 'cuti', 'lulus'])->nullable();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::dropIfExists('cache');
-        Schema::dropIfExists('cache_locks');
+        Schema::table('mahasiswas', function (Blueprint $table) {
+            $table->dropColumn(['no_hp', 'angkatan', 'status']);
+        });
     }
 };

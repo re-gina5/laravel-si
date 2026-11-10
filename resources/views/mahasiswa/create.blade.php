@@ -1,5 +1,8 @@
+
 <style>
-    * { box-sizing: border-box; }
+    * {
+        box-sizing: border-box;
+    }
 
     body {
         margin: 0;
@@ -97,13 +100,21 @@
     }
 
     @media (max-width: 600px) {
-        .form-grid { grid-template-columns: 1fr; }
-        .card { padding: 20px; }
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .card {
+            padding: 20px;
+        }
     }
 </style>
 
 <nav class="navbar">
-    <a href="{{ route('home') }}"><strong>Laravel SIPertemuan 7</strong></a>
+    <a href="{{ route('home') }}">
+        <strong>Laravel SIPertemuan 7</strong>
+    </a>
+
     <div class="nav-links">
         <a href="{{ route('home') }}">Beranda</a>
         <a href="{{ route('mahasiswa.index') }}">Mahasiswa</a>
@@ -119,37 +130,79 @@
             @csrf
 
             <div class="form-grid">
+
                 <div class="form-group">
                     <label for="nim">NIM</label>
-                    <input id="nim" name="nim" value="{{ old('nim') }}" required>
-                    @error('nim') <div class="error">{{ $message }}</div> @enderror
+                    <input
+                        id="nim"
+                        name="nim"
+                        value="{{ old('nim') }}"
+                        required
+                    >
+                    @error('nim')
+                        <div class="error">{{ $message }}</div>
+                    @enderror
                 </div>
 
                 <div class="form-group">
                     <label for="nama">Nama</label>
-                    <input id="nama" name="nama" value="{{ old('nama') }}" required>
-                    @error('nama') <div class="error">{{ $message }}</div> @enderror
+                    <input
+                        id="nama"
+                        name="nama"
+                        value="{{ old('nama') }}"
+                        required
+                    >
+                    @error('nama')
+                        <div class="error">{{ $message }}</div>
+                    @enderror
                 </div>
 
                 <div class="form-group">
                     <label for="email">Email</label>
-                    <input id="email" type="email" name="email"
-                           value="{{ old('email') }}" required>
-                    @error('email') <div class="error">{{ $message }}</div> @enderror
+                    <input
+                        id="email"
+                        type="email"
+                        name="email"
+                        value="{{ old('email') }}"
+                        required
+                    >
+                    @error('email')
+                        <div class="error">{{ $message }}</div>
+                    @enderror
                 </div>
 
                 <div class="form-group">
                     <label for="program_studi_id">Program Studi</label>
                     <select id="program_studi_id" name="program_studi_id" required>
                         <option value="">-- Pilih Program Studi --</option>
+
                         @foreach ($programStudis as $programStudi)
-                            <option value="{{ $programStudi->id }}"
-                                {{ old('program_studi_id') == $programStudi->id ? 'selected' : '' }}>
+                            <option
+                                value="{{ $programStudi->id }}"
+                                {{ old('program_studi_id') == $programStudi->id ? 'selected' : '' }}
+                            >
                                 {{ $programStudi->nama }}
                             </option>
                         @endforeach
                     </select>
+
                     @error('program_studi_id')
+                        <div class="error">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                <div class="form-group">
+                    <label for="angkatan">Angkatan</label>
+                    <input
+                        id="angkatan"
+                        type="number"
+                        name="angkatan"
+                        value="{{ old('angkatan') }}"
+                        min="2000"
+                        max="{{ date('Y') }}"
+                        required
+                    >
+                    @error('angkatan')
                         <div class="error">{{ $message }}</div>
                     @enderror
                 </div>
@@ -158,26 +211,38 @@
                     <label for="status">Status Mahasiswa</label>
                     <select id="status" name="status" required>
                         <option value="">-- Pilih Status --</option>
+
                         <option value="aktif"
                             {{ old('status', 'aktif') === 'aktif' ? 'selected' : '' }}>
                             Aktif
                         </option>
+
                         <option value="cuti"
                             {{ old('status') === 'cuti' ? 'selected' : '' }}>
                             Cuti
                         </option>
+
                         <option value="lulus"
                             {{ old('status') === 'lulus' ? 'selected' : '' }}>
                             Lulus
                         </option>
                     </select>
-                    @error('status') <div class="error">{{ $message }}</div> @enderror
+
+                    @error('status')
+                        <div class="error">{{ $message }}</div>
+                    @enderror
                 </div>
+
             </div>
 
             <div class="actions">
-                <a class="button button-back" href="{{ route('mahasiswa.index') }}">Batal</a>
-                <button class="button button-save" type="submit">Simpan Mahasiswa</button>
+                <a class="button button-back" href="{{ route('mahasiswa.index') }}">
+                    Batal
+                </a>
+
+                <button class="button button-save" type="submit">
+                    Simpan Mahasiswa
+                </button>
             </div>
         </form>
     </section>

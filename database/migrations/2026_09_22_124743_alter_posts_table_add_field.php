@@ -1,4 +1,4 @@
-<?php
+database/migrations/2026_09_22_124729_create_categories_table.php<?php
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
