@@ -4,20 +4,21 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Mahasiswa extends Model
 {
     use HasFactory;
 
     protected $fillable = [
-    'program_studi_id',
-    'nim',
-    'nama',
-    'email',
-    'no_hp',
-    'angkatan',
-    'status',
-];
+        'program_studi_id',
+        'nim',
+        'nama',
+        'email',
+        'no_hp',
+        'angkatan',
+        'status',
+    ];
 
     public function programStudi()
     {
@@ -37,5 +38,10 @@ class Mahasiswa extends Model
                 'tahun_akademik',
             ])
             ->withTimestamps();
+    }
+
+    public function dokumens(): HasMany
+    {
+        return $this->hasMany(MahasiswaDokumen::class);
     }
 }

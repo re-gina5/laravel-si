@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\MahasiswaFileController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\PostController;
@@ -19,17 +20,15 @@ Route::get('/posts', [PostController::class, 'index'])
 // Dosen
 Route::resource('dosen', DosenController::class);
 
-// Registrasi dan login: hanya untuk pengguna yang belum login
+// Registrasi dan login
 Route::middleware('guest')->group(function () {
 
-    // Register
     Route::get('/register', [AuthController::class, 'showRegister'])
         ->name('register');
 
     Route::post('/register', [AuthController::class, 'register'])
         ->name('register.store');
 
-    // Login
     Route::get('/login', [AuthController::class, 'showLogin'])
         ->name('login');
 
@@ -37,17 +36,47 @@ Route::middleware('guest')->group(function () {
         ->name('login.store');
 });
 
-// Halaman yang hanya bisa diakses setelah login
+// Halaman yang memerlukan login
 Route::middleware('auth')->group(function () {
 
-    // Mahasiswa: izin tambah, edit, dan hapus diperiksa oleh Policy
+    // Upload atau ganti foto
+    Route::post('/mahasiswa/{mahasiswa}/foto', [
+        MahasiswaFileController::class,
+        'storeFoto',
+    ])->name('mahasiswa.foto.store');
+
+    // Hapus foto
+    Route::delete('/mahasiswa/{mahasiswa}/foto', [
+        MahasiswaFileController::class,
+        'destroyFoto',
+    ])->name('mahasiswa.foto.destroy');
+
+    // Upload dokumen PDF
+    Route::post('/mahasiswa/{mahasiswa}/dokumen', [
+        MahasiswaFileController::class,
+        'storeDokumen',
+    ])->name('mahasiswa.dokumen.store');
+
+    // Download dokumen privat
+    Route::get('/mahasiswa/{mahasiswa}/dokumen/{dokumen}/download', [
+        MahasiswaFileController::class,
+        'downloadDokumen',
+    ])->name('mahasiswa.dokumen.download');
+
+    // Hapus dokumen
+    Route::delete('/mahasiswa/{mahasiswa}/dokumen/{dokumen}', [
+        MahasiswaFileController::class,
+        'destroyDokumen',
+    ])->name('mahasiswa.dokumen.destroy');
+
+    // CRUD mahasiswa
     Route::resource('mahasiswa', MahasiswaController::class);
 
     // Logout
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
 
-    // Admin
+    // Dashboard admin
     Route::get('/admin', [AdminController::class, 'index'])
         ->middleware('role:admin')
         ->name('admin.dashboard');

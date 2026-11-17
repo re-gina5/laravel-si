@@ -7,8 +7,8 @@ use App\Http\Requests\UpdateMahasiswaRequest;
 use App\Models\Mahasiswa;
 use App\Models\ProgramStudi;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Log;
 
 class MahasiswaController extends Controller
 {
@@ -71,6 +71,7 @@ class MahasiswaController extends Controller
         $mahasiswa->load([
             'programStudi',
             'mataKuliahs',
+            'dokumens',
         ]);
 
         return view('mahasiswa.show', compact('mahasiswa'));
