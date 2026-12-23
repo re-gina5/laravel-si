@@ -2,11 +2,9 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1">
-
-    <title>@yield('title', 'Manajemen Dosen')</title>
+    <title>@yield('isi', 'Manajemen Dosen')</title>
 
     <link
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
@@ -16,8 +14,7 @@
 <body class="bg-light">
     <nav class="navbar navbar-dark bg-primary">
         <div class="container">
-            <a class="navbar-brand"
-               href="{{ route('dosen.index') }}">
+            <a class="navbar-brand" href="{{ route('dosen.index') }}">
                 Laravel SI — Data Dosen
             </a>
         </div>

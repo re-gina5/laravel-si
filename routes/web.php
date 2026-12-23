@@ -1,12 +1,13 @@
 <?php
 
-use App\Http\Controllers\MahasiswaFileController;
+use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\DosenController;
+use App\Http\Controllers\ExternalPostController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MahasiswaController;
+use App\Http\Controllers\MahasiswaFileController;
 use App\Http\Controllers\PostController;
-use App\Http\Controllers\DosenController;
-use App\Http\Controllers\Auth\AuthController;
-use App\Http\Controllers\Admin\AdminController;
 use Illuminate\Support\Facades\Route;
 
 // Home
@@ -22,7 +23,6 @@ Route::resource('dosen', DosenController::class);
 
 // Registrasi dan login
 Route::middleware('guest')->group(function () {
-
     Route::get('/register', [AuthController::class, 'showRegister'])
         ->name('register');
 
@@ -38,7 +38,6 @@ Route::middleware('guest')->group(function () {
 
 // Halaman yang memerlukan login
 Route::middleware('auth')->group(function () {
-
     // Upload atau ganti foto
     Route::post('/mahasiswa/{mahasiswa}/foto', [
         MahasiswaFileController::class,
@@ -72,6 +71,8 @@ Route::middleware('auth')->group(function () {
     // CRUD mahasiswa
     Route::resource('mahasiswa', MahasiswaController::class);
 
+
+
     // Logout
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
@@ -80,4 +81,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin', [AdminController::class, 'index'])
         ->middleware('role:admin')
         ->name('admin.dashboard');
+});
+
+route::middleware('auth')->group(function (): void {// Daftar dan detail artikel eksternal
+    Route::get('/referensi-posts', [ExternalPostController::class, 'index'])
+        ->name('referensi-posts.index');
+    Route::get('/referensi-posts/{id}', [ExternalPostController::class, 'show'])
+        ->whereNumber('id') ->name('referensi-posts.show');
 });
